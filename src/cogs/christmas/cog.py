@@ -12,9 +12,10 @@ from lib.calendar import Calendar
 from lib.admin_tools import load, save, access_denied_message
 from typing import Optional
 from discord.interactions import Interaction
+from zoneinfo import ZoneInfo
 
 cet = pytz.timezone('CET')
-trigger_time = time(hour=6, minute=1, tzinfo=cet)
+trigger_time = time(hour=6, minute=0, tzinfo=ZoneInfo("Europe/Berlin"))
 
 
 class ChristmasModule(commands.Cog):

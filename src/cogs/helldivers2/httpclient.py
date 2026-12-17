@@ -1,12 +1,14 @@
 import requests
 from typing import Union, Tuple
 
+REQUEST_TIMEOUT_SECONNDS = 10
+
 
 def __get(endpoint:str, headers:Union[dict, None]=None, params:Union[dict, None]=None) -> Tuple[Union[dict, None], bool]:
     headers = headers or {}
 
     try:
-        response = requests.get(endpoint, headers=headers, params=params)
+        response = requests.get(endpoint, headers=headers, params=params, timeout=REQUEST_TIMEOUT_SECONNDS)
         response.raise_for_status()
         return response.json(), response.ok
 

@@ -22,7 +22,7 @@ class HD2DataService():
         self.campaign: Union[List[Dict], None] = None
         self.major_order: Union[Dict, None] = None
         self.planets: Union[Dict, None] = None
-        self.news: List = []
+        self.news_list: List = []
 
         self.planet_defense_progress: Dict = {}
 
@@ -31,14 +31,14 @@ class HD2DataService():
 
     def update_dispatch(self):
         new_dispatch, check = api.dispatch()
-        self.news = []
+        self.news_list = []
         if check:
             for news in new_dispatch:
                 published_int = convert_to_datetime(news["published"])
                 news["published"] = published_int
-                self.news.append(news)
+                self.news_list.append(news)
 
-                self.news.sort(key=lambda item: item["id"], reverse=True)
+            self.news_list.sort(key=lambda item: item["id"], reverse=True)
         else:
             print("could not get new dispatch")
 
@@ -302,8 +302,8 @@ class HD2DataService():
             return f"No campaign data available."
 
     def get_news(self, days=1):
-        if self.news:
-            entries = get_recent_messages(self.news, days)
+        if self.news_list:
+            entries = get_recent_messages(self.news_list, days)
             message = "NEWS:\n"
             message += "\n\n".join(entries)
 
